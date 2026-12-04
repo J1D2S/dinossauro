@@ -206,59 +206,123 @@
       line-height: 1.5;
     }
 
+    [hidden] { display: none !important; }
+
     .hero-art {
-      min-height: 460px;
-      position: relative;
+      min-width: 0;
       display: grid;
-      place-items: center;
-      isolation: isolate;
+      justify-items: center;
+      gap: 12px;
+      padding: 12px 0;
     }
 
-    .sun {
-      width: min(36vw, 430px);
-      aspect-ratio: 1;
-      position: absolute;
-      z-index: -2;
-      top: 50%;
-      left: 50%;
-      border-radius: 50%;
-      background: #f8d783;
-      transform: translate(-48%, -52%);
+    .hero-preview {
+      width: 100%;
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      padding: 0 0 12px;
+      border: 0;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #fff8ea;
+      color: var(--green-dark);
+      cursor: zoom-in;
+      font: inherit;
+      font-weight: 800;
     }
 
-    .sun::after {
-      position: absolute;
-      inset: 8%;
-      border: 1px dashed rgb(176 125 46 / 35%);
-      border-radius: inherit;
-      content: "";
+    .hero-image, .card-photo, .discovery-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
     }
 
-    .ground {
-      width: 90%;
-      height: 76px;
-      position: absolute;
-      z-index: -1;
-      bottom: 23px;
-      left: 5%;
-      border-radius: 50%;
-      background: #dce5bb;
-      filter: blur(1px);
+    .hero-controls a { display: inline-flex; align-items: center; text-decoration: none; }
+
+    .hero-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+    .page-shell:has(.hero--model) { max-width: none; }
+
+    .page-shell:has(.hero--model) :is(.site-header, main > section:not(.hero), .source-note, .site-footer) {
+      max-width: 1440px;
+      margin-inline: auto;
+    }
+
+    .hero.hero--model {
+      display: block;
+      min-height: 0;
+      padding: 0;
+    }
+
+    .hero--model .hero-copy,
+    .hero--model .hero-controls a { display: none; }
+
+    .hero--model .hero-art {
+      margin: 0;
+      padding: 20px 0 0;
+      background: #e8f6d9;
+    }
+
+    .hero--model .dino-caption {
+      color: #244b34;
+      font-size: clamp(1.35rem, 3vw, 2rem);
+    }
+
+    .hero--model #toggle-model {
+      min-height: 44px;
+      border-color: #eacd77;
+      background: #ffe69b;
+      color: #423515;
+    }
+
+    .forest-scene {
+      position: relative;
+      order: 1;
+      width: 100%;
+      overflow: hidden;
+      background:
+        linear-gradient(rgb(232 246 217 / 12%), transparent 44%),
+        url("assets/clareira-jurassica.jpg") center 66% / cover no-repeat,
+        #e8f6d9;
     }
 
     model-viewer {
-      width: min(100%, 550px);
-      height: 420px;
+      display: block;
+      width: 100%;
+      height: clamp(300px, 66svh, 720px);
+      background: transparent;
       --poster-color: transparent;
       --progress-bar-color: #3a805f;
-      --progress-mask: #e6edcf;
-      outline: none;
+    }
+
+    .image-dialog {
+      width: min(960px, calc(100% - 24px));
+      max-height: calc(100dvh - 24px);
+      padding: 12px;
+      border: 0;
+      border-radius: 22px;
+      background: #fffdf6;
+      color: var(--green-dark);
+    }
+
+    .image-dialog::backdrop { background: rgb(24 46 34 / 72%); }
+    .image-dialog form { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+    .image-dialog img {
+      display: block;
+      width: 100%;
+      max-height: calc(100dvh - 110px);
+      object-fit: contain;
+      border-radius: 14px;
     }
 
     .ar-button {
       position: absolute;
-      right: 12px;
-      bottom: 14px;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      min-height: 44px;
       padding: 13px 17px;
       border: 0;
       border-radius: 15px;
@@ -267,70 +331,10 @@
       color: white;
       cursor: pointer;
       font-weight: 800;
+      white-space: nowrap;
     }
 
-    .floaty {
-      position: absolute;
-      z-index: 1;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      animation: bob 3.5s ease-in-out infinite;
-      box-shadow: 0 12px 26px rgb(58 70 46 / 10%);
-    }
-
-    .floaty-leaf {
-      width: 56px;
-      height: 56px;
-      top: 16%;
-      left: 5%;
-      background: #d8ebc2;
-      font-size: 27px;
-      transform: rotate(-19deg);
-    }
-
-    .floaty-star {
-      width: 47px;
-      height: 47px;
-      top: 23%;
-      right: 3%;
-      background: #fff8df;
-      font-size: 25px;
-      animation-delay: .6s;
-    }
-
-    .floaty-foot {
-      width: 50px;
-      height: 50px;
-      right: 9%;
-      bottom: 19%;
-      background: #f6d5bd;
-      font-size: 25px;
-      animation-delay: 1s;
-    }
-
-    @keyframes bob {
-      0%, 100% { translate: 0 0; }
-      50% { translate: 0 -9px; }
-    }
-
-    .dino-caption {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      z-index: 2;
-      width: max-content;
-      max-width: calc(100% - 34px);
-      padding: 10px 15px;
-      border: 1px solid rgb(255 255 255 / 85%);
-      border-radius: 14px;
-      background: rgb(255 253 246 / 91%);
-      box-shadow: 0 6px 20px rgb(65 73 47 / 10%);
-      color: #45594d;
-      font-size: .83rem;
-      font-weight: 700;
-      transform: translateX(-50%);
-    }
+    .dino-caption { margin: 0; color: #45594d; font-weight: 800; text-align: center; }
 
     .section {
       padding: 76px clamp(22px, 6vw, 88px);
@@ -415,57 +419,17 @@
     }
 
     .card-art {
-      height: 174px;
+      padding-top: 39px;
+      background: #fff8ed;
       position: relative;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      background: linear-gradient(135deg, #ffb267, #ffd968);
     }
 
-    .card-art::before, .card-art::after {
-      position: absolute;
-      border: 2px dashed rgb(255 255 255 / 72%);
-      border-radius: 50%;
-      content: "";
-    }
-
-    .card-art::before { width: 142px; height: 142px; }
-    .card-art::after { width: 166px; height: 166px; }
-
-    .card-emoji {
-      z-index: 0;
-      font-size: 4.6rem;
-      filter: drop-shadow(0 10px 6px rgb(33 48 36 / 16%));
-      animation: card-float 3s ease-in-out infinite;
-    }
-
-    .card-photo {
-      width: calc(100% - 24px);
-      height: calc(100% - 24px);
-      position: absolute;
-      inset: 12px;
-      z-index: 1;
-      object-fit: cover;
-      border: 4px solid white;
-      border-radius: 19px;
-      box-shadow: 0 5px 14px rgb(49 42 79 / 18%);
-      transition: transform .25s ease;
-    }
-
-    .dino-card:hover .card-photo { transform: scale(1.035) rotate(1deg); }
-
-    @keyframes card-float {
-      0%, 100% { transform: translateY(2px) rotate(-4deg); }
-      50% { transform: translateY(-5px) rotate(3deg); }
-    }
-
-    .art-green .card-art { background: linear-gradient(135deg, #7bdc86, #d2ed76); }
-    .art-peach .card-art { background: linear-gradient(135deg, #ff8d78, #ffc66b); }
-    .art-blue .card-art { background: linear-gradient(135deg, #5bc8ed, #86e8c1); }
-    .art-lilac .card-art { background: linear-gradient(135deg, #aa8af6, #ed91c2); }
-    .art-yellow .card-art { background: linear-gradient(135deg, #ffd44f, #ff9c6d); }
-    .art-pink .card-art { background: linear-gradient(135deg, #ff82ad, #ffb76f); }
+    .art-green .card-art { background: #eaf5e9; }
+    .art-peach .card-art { background: #fff0e4; }
+    .art-blue .card-art { background: #eaf5fb; }
+    .art-lilac .card-art { background: #f4edfc; }
+    .art-yellow .card-art { background: #fff7dc; }
+    .art-pink .card-art { background: #fceef2; }
 
     .art-green .card-body { background: #f5fbea; }
     .art-peach .card-body { background: #fff7f0; }
@@ -539,14 +503,11 @@
     }
 
     .discovery-art {
-      min-height: 220px;
-      display: grid;
-      place-items: center;
+      overflow: hidden;
+      border: 6px solid #fffdf6;
       border-radius: 24px;
-      background:
-        radial-gradient(circle at 50% 45%, #f5d77f 0 23%, transparent 24%),
-        linear-gradient(160deg, #d6e5c4, #c0d8bd);
-      font-size: 6.5rem;
+      background: #fff8ea;
+      box-shadow: 0 8px 24px rgb(47 59 44 / 10%);
     }
 
     .discovery-copy h2 {
@@ -591,14 +552,6 @@
       text-align: center;
     }
 
-    .quiz-section .eyebrow { justify-content: center; }
-    .quiz-section .eyebrow::after {
-      width: 24px;
-      height: 2px;
-      background: #88a971;
-      content: "";
-    }
-
     .quiz-section h2 {
       margin-bottom: 10px;
       font-size: clamp(2.1rem, 4vw, 3rem);
@@ -639,6 +592,10 @@
 
     .quiz-option:hover { background: #edf3df; }
 
+    .quiz-option[aria-disabled="true"] { cursor: wait; }
+    .quiz-option.is-correct { background: #e2f3cf; border-color: #8eaf70; }
+    .quiz-option.is-wrong { background: #ffeadf; border-color: #d69a80; }
+
     .quiz-feedback {
       min-height: 25px;
       margin: 15px 0 0;
@@ -672,16 +629,27 @@
     .site-footer p { margin: 0; }
     .footer-brand { font-family: Fredoka, sans-serif; font-size: 1rem; font-weight: 600; }
 
-    .visually-hidden {
-      width: 1px;
-      height: 1px;
-      position: absolute;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+    .back-to-top {
+      position: fixed;
+      z-index: 5;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      display: grid;
+      width: 58px;
+      height: 58px;
+      place-items: center;
+      border: 2px solid #4b653b;
+      border-radius: 50%;
+      background: #ffe598;
+      box-shadow: 0 4px 0 #4b653b, 0 8px 16px rgb(36 55 41 / 20%);
+      color: #2b4b30;
+      font-size: 1.4rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .2s ease;
     }
+
+    .back-to-top:hover { transform: translateY(-4px); }
 
     :focus-visible { outline: 3px solid #d28a3d; outline-offset: 3px; }
 
@@ -693,9 +661,6 @@
       }
 
       .hero-copy { max-width: 650px; }
-      .hero-art { min-height: 410px; }
-      .sun { width: min(66vw, 390px); }
-      model-viewer { height: 385px; }
       .dino-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .discovery { grid-template-columns: .7fr 1.3fr; gap: 24px; }
     }
@@ -710,18 +675,11 @@
       .hero { padding-top: 38px; padding-bottom: 38px; }
       h1 { font-size: clamp(3rem, 15vw, 4.5rem); }
       .hero-description { font-size: .97rem; }
-      .hero-art { min-height: 340px; margin: 0 -10px; }
-      model-viewer { height: 330px; }
-      .floaty-leaf { left: 2%; }
-      .floaty-star { right: 0; }
-      .floaty-foot { right: 5%; bottom: 15%; }
-      .dino-caption { bottom: 2px; font-size: .75rem; }
       .section { padding-top: 55px; padding-bottom: 55px; }
       .section-heading { align-items: start; flex-direction: column; gap: 12px; }
-      .dino-grid { gap: 11px; }
+      .dino-grid { gap: 13px; }
+      .hero-art { margin-top: 12px; }
       .dino-card { border-radius: 17px; }
-      .card-art { height: 132px; }
-      .card-emoji { font-size: 3.6rem; }
       .diet-tag { top: 8px; left: 8px; padding: 5px 7px; font-size: .6rem; }
       .card-body { padding: 13px 12px 14px; }
       .card-title-row { align-items: start; flex-direction: column; gap: 0; }
@@ -729,7 +687,6 @@
       .card-size { font-size: .65rem; }
       .card-body p { min-height: 54px; font-size: .76rem; }
       .discovery { grid-template-columns: 1fr; padding-top: 45px; padding-bottom: 45px; }
-      .discovery-art { min-height: 160px; font-size: 5rem; }
       .quiz-section { padding-top: 55px; padding-bottom: 55px; }
       .quiz-question { padding: 20px 14px; }
       .site-footer { align-items: flex-start; flex-direction: column; }
@@ -747,7 +704,7 @@
 </head>
 <body>
   <div class="page-shell">
-    <header class="site-header">
+    <header class="site-header" id="topo" tabindex="-1">
       <a class="brand" href="#" aria-label="DinoMundo, início">
         <span class="brand-mark" aria-hidden="true">🦕</span>
         <span>DinoMundo</span>
@@ -765,7 +722,7 @@
           <p class="eyebrow">Uma aventura para pequenos exploradores</p>
           <h1 id="hero-title">O passado ficou <span>gigante!</span></h1>
           <p class="hero-description">
-            Vamos conhecer criaturas incríveis, descobrir o que comiam e passear pertinho delas em 3D.
+            Veja os dinossauros de perto, descubra o que comiam e explore cada espécie em 3D.
           </p>
           <div class="hero-actions">
             <a class="primary-button" href="#colecao">Explorar dinossauros <span aria-hidden="true">→</span></a>
@@ -773,28 +730,28 @@
           </div>
           <p class="hero-note">A realidade aumentada funciona em celulares compatíveis. Peça ajuda a um adulto para começar.</p>
         </div>
-        <div class="hero-art" aria-label="Modelo 3D interativo do dinossauro selecionado">
-          <div class="sun" aria-hidden="true"></div>
-          <div class="ground" aria-hidden="true"></div>
-          <span class="floaty floaty-leaf" aria-hidden="true">🍃</span>
-          <span class="floaty floaty-star" aria-hidden="true">✦</span>
-          <span class="floaty floaty-foot" aria-hidden="true">🐾</span>
-          <model-viewer
-            id="dino-viewer"
-            src="https://static.poly.pizza/34eed102-48f0-43dd-bc6f-ef7a6dfddfbb.glb"
-            alt="Modelo 3D do Tiranossauro rex"
-            camera-controls
-            auto-rotate
-            rotation-per-second="20deg"
-            shadow-intensity="0.7"
-            exposure="1"
-            ar
-            ar-modes="webxr scene-viewer quick-look"
-            ar-placement="floor">
-            <button class="ar-button" slot="ar-button">🌿 Ver no meu espaço!</button>
-          </model-viewer>
-          <div class="dino-caption" id="viewer-caption">Tiranossauro rex · toque e arraste para girar</div>
+        <div class="hero-art" id="dinossauro">
+          <button class="hero-preview" id="open-image" type="button" aria-haspopup="dialog">
+            <img class="hero-image" id="hero-image" src="assets/dinossauros/trex.jpg" alt="Reconstituição do Tiranossauro rex">
+            <span>Ampliar imagem ⤢</span>
+          </button>
+          <div class="forest-scene" id="forest-scene" hidden>
+            <model-viewer id="dino-viewer" camera-controls disable-pan touch-action="pan-y"
+              camera-target="auto auto auto" shadow-intensity="0.85" shadow-softness="0.85"
+              ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor">
+              <button class="ar-button" slot="ar-button">Ver no meu espaço</button>
+            </model-viewer>
+          </div>
+          <p class="dino-caption" id="viewer-caption" aria-live="polite">Tiranossauro rex</p>
+          <div class="hero-controls">
+            <button class="filter-button" id="toggle-model" type="button" aria-controls="forest-scene" aria-expanded="false">Ver modelo 3D e RA</button>
+            <a class="filter-button" href="#curiosidade">Ouvir curiosidade</a>
+          </div>
         </div>
+        <dialog class="image-dialog" id="image-dialog" aria-label="Imagem ampliada do dinossauro">
+          <form method="dialog"><button class="filter-button" autofocus>Fechar ×</button></form>
+          <img id="large-image" alt="">
+        </dialog>
       </section>
 
       <section class="section" id="colecao" aria-labelledby="collection-title">
@@ -802,9 +759,9 @@
           <div>
             <p class="eyebrow">Nossa coleção</p>
             <h2 id="collection-title">Quem vamos conhecer?</h2>
-            <p>Toque em um amigo pré-histórico para ver seu modelo 3D, aprender e experimentar a realidade aumentada.</p>
+            <p>Escolha um dinossauro para ver a imagem em tamanho maior e ouvir sua curiosidade.</p>
           </div>
-          <span class="collection-count">6 amigos para descobrir</span>
+          <span class="collection-count" id="collection-count">12 dinossauros para descobrir</span>
         </div>
         <div class="filters" role="group" aria-label="Filtrar dinossauros por alimentação">
           <button class="filter-button" type="button" data-filter="todos" aria-pressed="true">Todos</button>
@@ -815,28 +772,25 @@
       </section>
 
       <section class="discovery" id="curiosidade" aria-labelledby="discovery-title">
-        <div class="discovery-art" aria-hidden="true">🌿🦕</div>
+        <div class="discovery-art" aria-hidden="true">
+          <img class="discovery-image" id="discovery-image" src="assets/dinossauros/trex.jpg" alt="" loading="lazy">
+        </div>
         <div class="discovery-copy">
           <p class="eyebrow">Hora de descobrir</p>
           <h2 id="discovery-title">Uma curiosidade bem legal!</h2>
           <p id="featured-fact">O Tiranossauro rex tinha braços curtinhos, mas pernas fortes para caminhar.</p>
           <p class="dino-details" id="dinosaur-details">Comia carne · Até 12 m · Há 68–66 milhões de anos · América do Norte</p>
-          <button class="sound-button" id="speak-button" type="button">🔊 Ouvir de novo</button>
+          <button class="sound-button" id="speak-button" type="button">🔊 Ouvir curiosidade</button>
           <p class="sound-status" id="sound-status" role="status" aria-live="polite"></p>
         </div>
       </section>
 
       <section class="quiz-section" id="quiz" aria-labelledby="quiz-title">
-        <p class="eyebrow">Desafio relâmpago</p>
-        <h2 id="quiz-title">Quem tinha placas nas costas?</h2>
+        <h2 id="quiz-title">Desafio relâmpago</h2>
         <p>Escolha uma resposta. Todo explorador aprende brincando!</p>
         <div class="quiz-question">
-          <h3 class="visually-hidden">Qual dinossauro tinha placas nas costas?</h3>
-          <div class="quiz-options">
-            <button class="quiz-option" type="button" data-answer="Tiranossauro rex">Tiranossauro rex</button>
-            <button class="quiz-option" type="button" data-answer="Estegossauro">Estegossauro</button>
-            <button class="quiz-option" type="button" data-answer="Tricerátops">Tricerátops</button>
-          </div>
+          <h3 id="quiz-prompt" tabindex="-1"></h3>
+          <div class="quiz-options" role="group" aria-labelledby="quiz-prompt"></div>
           <p class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></p>
         </div>
       </section>
@@ -844,8 +798,9 @@
 
     <aside class="source-note" aria-label="Fontes e créditos">
       <p><strong>Fontes:</strong> informações resumidas e adaptadas para crianças a partir do <a href="https://www.nhm.ac.uk/discover/dino-directory.html" target="_blank" rel="noopener noreferrer">Dino Directory do Museu de História Natural de Londres</a>. Consulte o diretório para explorar mais de 300 espécies.</p>
-      <p><strong>Modelos 3D e fotos de prévia:</strong> <a href="https://poly.pizza/m/UYtneO5FpF" target="_blank" rel="noopener noreferrer">Tiranossauro rex</a>, <a href="https://poly.pizza/m/IGvrUqGrRM" target="_blank" rel="noopener noreferrer">Tricerátops</a>, <a href="https://poly.pizza/m/cnlGH2UcDd" target="_blank" rel="noopener noreferrer">Velociraptor</a>, <a href="https://poly.pizza/m/eFcNbOlpvl" target="_blank" rel="noopener noreferrer">Estegossauro</a>, <a href="https://poly.pizza/m/fvo0x8Zk3z" target="_blank" rel="noopener noreferrer">Apatossauro</a> e <a href="https://poly.pizza/m/KeeQrrouRK" target="_blank" rel="noopener noreferrer">Parassaurolofo</a>, por Quaternius via Poly Pizza, em domínio público CC0. <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">Detalhes da licença CC0</a>. Os modelos são estilizados; tamanhos e aparências na tela não representam escala real.</p>
-      <p>O modo AR depende do aparelho e de uma conexão segura (HTTPS). Os conteúdos são educativos e pensados para explorar com um adulto.</p>
+      <p><strong>Modelos 3D:</strong> <a href="https://poly.pizza/m/UYtneO5FpF" target="_blank" rel="noopener noreferrer">Tiranossauro rex</a>, <a href="https://poly.pizza/m/IGvrUqGrRM" target="_blank" rel="noopener noreferrer">Tricerátops</a>, <a href="https://poly.pizza/m/cnlGH2UcDd" target="_blank" rel="noopener noreferrer">Velociraptor</a>, <a href="https://poly.pizza/m/eFcNbOlpvl" target="_blank" rel="noopener noreferrer">Estegossauro</a>, <a href="https://poly.pizza/m/fvo0x8Zk3z" target="_blank" rel="noopener noreferrer">Apatossauro</a> e <a href="https://poly.pizza/m/KeeQrrouRK" target="_blank" rel="noopener noreferrer">Parassaurolofo</a>, por Quaternius via Poly Pizza, em domínio público CC0. <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">Detalhes da licença CC0</a>. Os modelos são estilizados. Tamanhos e aparências na tela podem variar.</p>
+      <p><strong>Modelos 3D adicionais:</strong> Braquiossauro, Diplodoco, Anquilossauro, Espinossauro, Alossauro e Carnotauro, do pacote <a href="https://3dassets.dev/packs/dinosaurs-and-prehistoric-life" target="_blank" rel="noopener noreferrer">Dinosaurs and Prehistoric Life</a> da 3DAssets.dev, sob licença CC0.</p>
+      <p>As imagens são reconstituições artísticas. O modo de realidade aumentada depende do aparelho e de uma conexão segura (HTTPS). Os conteúdos são educativos e pensados para explorar com um adulto.</p>
     </aside>
 
     <footer class="site-footer">
@@ -853,19 +808,16 @@
       <p>Feito para imaginar, brincar e descobrir.</p>
     </footer>
   </div>
+  <a class="back-to-top" href="#topo" aria-label="Voltar ao topo" title="Voltar ao topo" hidden>
+    <span aria-hidden="true">🦕↑</span>
+  </a>
 
   <script>
     const dinosaurs = [
       {
         id: "trex",
         name: "Tiranossauro rex",
-        shortName: "T. rex",
-        scientificName: "Tyrannosaurus rex",
         model: "https://static.poly.pizza/34eed102-48f0-43dd-bc6f-ef7a6dfddfbb.glb",
-        modelPage: "https://poly.pizza/m/UYtneO5FpF",
-        poster: "https://static.poly.pizza/34eed102-48f0-43dd-bc6f-ef7a6dfddfbb.webp",
-        alt: "Modelo 3D do Tiranossauro rex",
-        emoji: "🦖",
         art: "art-peach",
         filter: "carne",
         diet: "Comia carne",
@@ -878,13 +830,7 @@
       {
         id: "triceratops",
         name: "Tricerátops",
-        shortName: "Tricerátops",
-        scientificName: "Triceratops",
         model: "https://static.poly.pizza/6aa1f3ff-b9b3-4bb5-9d85-b2ffa514f0cc.glb",
-        modelPage: "https://poly.pizza/m/IGvrUqGrRM",
-        poster: "https://static.poly.pizza/6aa1f3ff-b9b3-4bb5-9d85-b2ffa514f0cc.webp",
-        alt: "Modelo 3D do Tricerátops",
-        emoji: "🦕",
         art: "art-green",
         filter: "plantas",
         diet: "Comia plantas",
@@ -897,13 +843,7 @@
       {
         id: "velociraptor",
         name: "Velociraptor",
-        shortName: "Velociraptor",
-        scientificName: "Velociraptor",
         model: "https://static.poly.pizza/c1f0c4cb-c84f-415c-8323-d8cb871a2126.glb",
-        modelPage: "https://poly.pizza/m/cnlGH2UcDd",
-        poster: "https://static.poly.pizza/c1f0c4cb-c84f-415c-8323-d8cb871a2126.webp",
-        alt: "Modelo 3D do Velociraptor",
-        emoji: "🦖",
         art: "art-blue",
         filter: "carne",
         diet: "Comia carne",
@@ -916,13 +856,7 @@
       {
         id: "stegosaurus",
         name: "Estegossauro",
-        shortName: "Estegossauro",
-        scientificName: "Stegosaurus",
         model: "https://static.poly.pizza/6f8f4ac6-f9e8-488d-97a8-220b9b2fd02a.glb",
-        modelPage: "https://poly.pizza/m/eFcNbOlpvl",
-        poster: "https://static.poly.pizza/6f8f4ac6-f9e8-488d-97a8-220b9b2fd02a.webp",
-        alt: "Modelo 3D do Estegossauro",
-        emoji: "🦕",
         art: "art-yellow",
         filter: "plantas",
         diet: "Comia plantas",
@@ -935,13 +869,7 @@
       {
         id: "apatosaurus",
         name: "Apatossauro",
-        shortName: "Apatossauro",
-        scientificName: "Apatosaurus",
         model: "https://static.poly.pizza/7b873860-f23f-4266-b341-5c5e6770cfa0.glb",
-        modelPage: "https://poly.pizza/m/fvo0x8Zk3z",
-        poster: "https://static.poly.pizza/7b873860-f23f-4266-b341-5c5e6770cfa0.webp",
-        alt: "Modelo 3D do Apatossauro",
-        emoji: "🦕",
         art: "art-lilac",
         filter: "plantas",
         diet: "Comia plantas",
@@ -954,13 +882,7 @@
       {
         id: "parasaurolophus",
         name: "Parassaurolofo",
-        shortName: "Parassaurolofo",
-        scientificName: "Parasaurolophus",
         model: "https://static.poly.pizza/47b9d0bd-cddb-49be-b072-12201def24a9.glb",
-        modelPage: "https://poly.pizza/m/KeeQrrouRK",
-        poster: "https://static.poly.pizza/47b9d0bd-cddb-49be-b072-12201def24a9.webp",
-        alt: "Modelo 3D do Parassaurolofo",
-        emoji: "🦕",
         art: "art-pink",
         filter: "plantas",
         diet: "Comia plantas",
@@ -969,11 +891,98 @@
         place: "América do Norte",
         fact: "O Parassaurolofo tinha uma crista comprida e curvada na cabeça.",
         blurb: "A crista comprida na cabeça deixava esse dinossauro especial."
+      },
+      {
+        id: "brachiosaurus",
+        model: "assets/modelos/brachiosaurus.glb",
+        name: "Braquiossauro",
+        art: "art-green",
+        filter: "plantas",
+        diet: "Comia plantas",
+        size: "Até 22 m",
+        period: "Jurássico Superior",
+        place: "América do Norte",
+        fact: "As pernas da frente do Braquiossauro eram mais longas que as de trás.",
+        blurb: "O pescoço comprido alcançava folhas no alto das árvores."
+      },
+      {
+        id: "diplodocus",
+        model: "assets/modelos/diplodocus.glb",
+        name: "Diplodoco",
+        art: "art-blue",
+        filter: "plantas",
+        diet: "Comia plantas",
+        size: "Até 26 m",
+        period: "Jurássico Superior",
+        place: "América do Norte",
+        fact: "Boa parte do comprimento do Diplodoco vinha da sua cauda, fina na ponta.",
+        blurb: "Um herbívoro comprido da cabeça à ponta da cauda."
+      },
+      {
+        id: "ankylosaurus",
+        model: "assets/modelos/ankylosaurus.glb",
+        name: "Anquilossauro",
+        art: "art-yellow",
+        filter: "plantas",
+        diet: "Comia plantas",
+        size: "Até 8 m",
+        period: "Cretáceo Superior",
+        place: "América do Norte",
+        fact: "O Anquilossauro tinha placas ósseas na pele e uma clava na ponta da cauda.",
+        blurb: "Parecia usar uma armadura da cabeça à cauda."
+      },
+      {
+        id: "spinosaurus",
+        model: "assets/modelos/spinosaurus.glb",
+        name: "Espinossauro",
+        art: "art-lilac",
+        filter: "carne",
+        diet: "Comia carne",
+        size: "Até 14 m",
+        period: "Cretáceo",
+        place: "Norte da África",
+        fact: "O Espinossauro tinha dentes cônicos e provavelmente comia peixes.",
+        blurb: "Tinha focinho comprido e uma grande vela nas costas."
+      },
+      {
+        id: "allosaurus",
+        model: "assets/modelos/allosaurus.glb",
+        name: "Alossauro",
+        art: "art-peach",
+        filter: "carne",
+        diet: "Comia carne",
+        size: "Até 9 m",
+        period: "Jurássico Superior",
+        place: "América do Norte",
+        fact: "O Alossauro tinha pequenas cristas ósseas acima dos olhos.",
+        blurb: "Um grande predador com garras curvas e dentes serrilhados."
+      },
+      {
+        id: "carnotaurus",
+        model: "assets/modelos/carnotaurus.glb",
+        name: "Carnotauro",
+        art: "art-pink",
+        filter: "carne",
+        diet: "Comia carne",
+        size: "Até 8 m",
+        period: "Cretáceo Superior",
+        place: "América do Sul",
+        fact: "O Carnotauro tinha dois chifres curtos acima dos olhos.",
+        blurb: "Seus chifres lembravam os de um touro."
       }
     ];
 
     const grid = document.querySelector("#dino-grid");
+    const hero = document.querySelector(".hero");
+    const forestScene = document.querySelector("#forest-scene");
     const viewer = document.querySelector("#dino-viewer");
+    const heroImage = document.querySelector("#hero-image");
+    const discoveryImage = document.querySelector("#discovery-image");
+    const heroPreview = document.querySelector("#open-image");
+    const imageDialog = document.querySelector("#image-dialog");
+    const largeImage = document.querySelector("#large-image");
+    const modelButton = document.querySelector("#toggle-model");
+    const speakButton = document.querySelector("#speak-button");
     const caption = document.querySelector("#viewer-caption");
     const factText = document.querySelector("#featured-fact");
     const detailsText = document.querySelector("#dinosaur-details");
@@ -981,17 +990,35 @@
     let activeDinosaur = dinosaurs[0];
     let activeFilter = "todos";
 
+    function imagePath(dinosaur) {
+      return `assets/dinossauros/${dinosaur.id}.jpg`;
+    }
+
+    function showModel(visible) {
+      hero.classList.toggle("hero--model", visible);
+      hero.setAttribute("aria-labelledby", visible ? "viewer-caption" : "hero-title");
+      forestScene.hidden = !visible;
+      heroPreview.hidden = visible;
+      modelButton.setAttribute("aria-expanded", String(visible));
+      modelButton.textContent = visible ? "Voltar à imagem" : "Ver modelo 3D e RA";
+      if (visible) {
+        viewer.src = activeDinosaur.model;
+        viewer.alt = `Modelo 3D do ${activeDinosaur.name}`;
+      }
+    }
+
     function renderCards() {
       const visibleDinosaurs = dinosaurs.filter((dinosaur) =>
         activeFilter === "todos" || dinosaur.filter === activeFilter
       );
 
+      document.querySelector("#collection-count").textContent =
+        `${visibleDinosaurs.length} dinossauros para descobrir`;
       grid.innerHTML = visibleDinosaurs.map((dinosaur) => `
         <article class="dino-card ${dinosaur.art}">
           <div class="card-art">
             <span class="diet-tag">${dinosaur.diet === "Comia plantas" ? "🌿 Plantinhas" : "🍖 Carnívoro"}</span>
-            <img class="card-photo" src="${dinosaur.poster}" alt="${dinosaur.alt}" loading="lazy" decoding="async">
-            <span class="card-emoji" aria-hidden="true">${dinosaur.emoji}</span>
+            <img class="card-photo" src="${imagePath(dinosaur)}" alt="Reconstituição de ${dinosaur.name}" loading="lazy" decoding="async">
           </div>
           <div class="card-body">
             <div class="card-title-row">
@@ -999,28 +1026,39 @@
               <span class="card-size">${dinosaur.size}</span>
             </div>
             <p>${dinosaur.blurb}</p>
-            <button class="card-button" type="button" data-dino="${dinosaur.id}" aria-label="Conhecer ${dinosaur.name} em 3D">
-              Conhecer em 3D <span aria-hidden="true">→</span>
+            <button class="card-button" type="button" data-dino="${dinosaur.id}" aria-label="Conhecer ${dinosaur.name}">
+              Conhecer <span aria-hidden="true">→</span>
             </button>
           </div>
         </article>
       `).join("");
-      grid.querySelectorAll(".card-photo").forEach((image) => {
-        image.addEventListener("error", () => { image.hidden = true; }, { once: true });
-      });
     }
 
     function selectDinosaur(dinosaur) {
+      stopNarration();
       activeDinosaur = dinosaur;
-      viewer.src = dinosaur.model;
-      viewer.poster = dinosaur.poster;
-      viewer.alt = dinosaur.alt;
-      caption.textContent = `${dinosaur.name} · toque e arraste para girar`;
+      showModel(false);
+      modelButton.hidden = !dinosaur.model;
+      heroImage.src = discoveryImage.src = imagePath(dinosaur);
+      heroImage.alt = `Reconstituição de ${dinosaur.name}`;
+      caption.textContent = dinosaur.name;
       factText.textContent = dinosaur.fact;
       detailsText.textContent = `${dinosaur.diet} · ${dinosaur.size} · ${dinosaur.period} · ${dinosaur.place}`;
       soundStatus.textContent = "";
-      document.querySelector("#curiosidade").scrollIntoView({ behavior: "smooth", block: "center" });
+      heroPreview.focus({ preventScroll: true });
+      document.querySelector("#dinossauro").scrollIntoView({ block: "center" });
     }
+
+    heroPreview.addEventListener("click", () => {
+      largeImage.src = heroImage.src;
+      largeImage.alt = heroImage.alt;
+      imageDialog.showModal();
+    });
+
+    modelButton.addEventListener("click", () => {
+      showModel(forestScene.hidden);
+      hero.scrollIntoView({ block: "start" });
+    });
 
     grid.addEventListener("click", (event) => {
       const button = event.target.closest("[data-dino]");
@@ -1039,33 +1077,152 @@
       renderCards();
     });
 
-    document.querySelector("#speak-button").addEventListener("click", () => {
-      if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
-        soundStatus.textContent = "Este navegador não tem leitura em voz alta. Peça a um adulto para ler com você!";
+    let narration;
+
+    function stopNarration() {
+      if (!narration) return;
+      const audio = narration;
+      narration = undefined;
+      audio.pause();
+      speakButton.textContent = "🔊 Ouvir curiosidade";
+    }
+
+    speakButton.addEventListener("click", () => {
+      if (narration) {
+        stopNarration();
+        soundStatus.textContent = "Narração interrompida.";
         return;
       }
-      window.speechSynthesis.cancel();
-      const narration = new SpeechSynthesisUtterance(
-        `${activeDinosaur.name}. ${activeDinosaur.fact} Viveu ${activeDinosaur.period}, em ${activeDinosaur.place}.`
-      );
-      narration.lang = "pt-BR";
-      narration.rate = 0.88;
-      narration.onstart = () => { soundStatus.textContent = "Estou contando a curiosidade!"; };
-      narration.onend = () => { soundStatus.textContent = "Pronto! Escolha outro dinossauro para ouvir."; };
-      narration.onerror = () => { soundStatus.textContent = "Não consegui tocar o áudio. Tente novamente."; };
-      window.speechSynthesis.speak(narration);
+
+      const audio = new Audio(`assets/narracoes/${activeDinosaur.id}.m4a`);
+      const finish = (message) => {
+        if (narration !== audio) return;
+        narration = undefined;
+        speakButton.textContent = message ? "🔊 Ouvir curiosidade" : "🔊 Ouvir de novo";
+        soundStatus.textContent = message;
+      };
+
+      audio.addEventListener("playing", () => {
+        if (narration === audio) soundStatus.textContent = "Contando a curiosidade…";
+      });
+      audio.addEventListener("ended", () => finish(""), { once: true });
+      const reportError = () => finish("O áudio não tocou. Tente novamente.");
+      audio.addEventListener("error", reportError, { once: true });
+
+      narration = audio;
+      speakButton.textContent = "⏹ Parar narração";
+      soundStatus.textContent = "Carregando áudio…";
+      audio.play().catch(reportError);
     });
 
-    document.querySelector(".quiz-options").addEventListener("click", (event) => {
-      const button = event.target.closest("[data-answer]");
-      if (!button) return;
-      const feedback = document.querySelector("#quiz-feedback");
-      if (button.dataset.answer === "Estegossauro") {
-        feedback.textContent = "Isso mesmo! O Estegossauro tinha placas nas costas. 🌟";
-      } else {
-        feedback.textContent = "Boa tentativa! Vamos olhar os dinossauros e tentar outra vez. 🌱";
+    // Each question lists its correct answer first. The buttons are shuffled separately.
+    const quizQuestions = [
+      ["Quem tinha placas nas costas?", "Estegossauro", "Tiranossauro rex", "Tricerátops"],
+      ["Quantos chifres tinha o Tricerátops?", "Três", "Dois", "Quatro"],
+      ["Que dinossauro tinha braços curtinhos e pernas fortes?", "Tiranossauro rex", "Braquiossauro", "Diplodoco"],
+      ["Qual dinossauro era mais ou menos do tamanho de um peru grande?", "Velociraptor", "Apatossauro", "Espinossauro"],
+      ["Que dinossauro tinha uma crista comprida e curva na cabeça?", "Parassaurolofo", "Anquilossauro", "Alossauro"],
+      ["Qual tinha uma grande vela nas costas?", "Espinossauro", "Carnotauro", "Diplodoco"],
+      ["Qual tinha uma clava de osso na cauda?", "Anquilossauro", "Velociraptor", "Braquiossauro"],
+      ["Qual tinha dois chifres que lembravam os de um touro?", "Carnotauro", "Estegossauro", "Parassaurolofo"],
+      ["Em qual as pernas da frente eram mais longas que as de trás?", "Braquiossauro", "Velociraptor", "Alossauro"],
+      ["O que havia na ponta da cauda do Estegossauro?", "Espinhos", "Uma clava", "Uma crista"],
+      ["Em qual continente viveu o Velociraptor?", "Ásia", "América do Sul", "África"],
+      ["Em qual região viveu o Espinossauro?", "Norte da África", "América do Norte", "Ásia"],
+      ["Em qual continente viveu o Carnotauro?", "América do Sul", "Ásia", "América do Norte"],
+      ["O que o Tricerátops comia?", "Plantas", "Peixes", "Carne de outros dinossauros"],
+      ["Qual destes comia carne?", "Alossauro", "Apatossauro", "Parassaurolofo"],
+      ["Qual destes se alimentava de plantas?", "Diplodoco", "Carnotauro", "Velociraptor"],
+      ["O que o Espinossauro provavelmente pescava para comer?", "Peixes", "Sementes", "Folhas"],
+      ["O que protegia a pele do Anquilossauro?", "Placas de osso", "Penas longas", "Uma camada de folhas"],
+      ["Onde ficavam as pequenas cristas do Alossauro?", "Acima dos olhos", "Na ponta da cauda", "Nos pés"],
+      ["Qual dinossauro tinha uma gola óssea atrás da cabeça?", "Tricerátops", "Diplodoco", "Tiranossauro rex"],
+      ["Qual destes dinossauros tinha penas?", "Velociraptor", "Braquiossauro", "Anquilossauro"],
+      ["Qual destes tinha pescoço alto para alcançar folhas nas árvores?", "Braquiossauro", "Carnotauro", "Tiranossauro rex"],
+      ["A que objeto se parecia a cauda longa e fina do Diplodoco?", "Um chicote", "Uma bola", "Um escudo"],
+      ["Qual destes tinha pescoço e cauda muito compridos?", "Apatossauro", "Anquilossauro", "Carnotauro"],
+      ["Em qual período viveu o Estegossauro?", "Jurássico", "Cretáceo", "Triássico"],
+      ["Em qual período viveu o Tricerátops?", "Cretáceo", "Jurássico", "Triássico"],
+      ["Qual destes viveu ao mesmo tempo que o Tiranossauro rex?", "Tricerátops", "Estegossauro", "Apatossauro"],
+      ["Qual dupla de dinossauros comia plantas?", "Diplodoco e Braquiossauro", "Espinossauro e Alossauro", "Velociraptor e Carnotauro"],
+      ["Qual dupla de dinossauros comia carne?", "Tiranossauro rex e Carnotauro", "Estegossauro e Anquilossauro", "Tricerátops e Parassaurolofo"],
+      ["O que o Tiranossauro rex e o Carnotauro tinham em comum?", "Braços curtos", "Três chifres", "Uma vela nas costas"],
+      ["Entre o Velociraptor, o Tricerátops e o Tiranossauro rex, qual era o menor?", "Velociraptor", "Tricerátops", "Tiranossauro rex"]
+    ];
+
+    const quizPrompt = document.querySelector("#quiz-prompt");
+    const quizOptions = document.querySelector(".quiz-options");
+    const quizFeedback = document.querySelector("#quiz-feedback");
+    let remainingQuestions = [];
+    let currentQuestion;
+    let showingFeedback = false;
+
+    function shuffle(items) {
+      const shuffled = [...items];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
       }
+      return shuffled;
+    }
+
+    function showNextQuestion() {
+      if (!remainingQuestions.length) {
+        remainingQuestions = shuffle(quizQuestions);
+        if (remainingQuestions.at(-1) === currentQuestion) {
+          const last = remainingQuestions.length - 1;
+          [remainingQuestions[0], remainingQuestions[last]] =
+            [remainingQuestions[last], remainingQuestions[0]];
+        }
+      }
+
+      currentQuestion = remainingQuestions.pop();
+      const [prompt, ...answers] = currentQuestion;
+      const focusQuestion = quizOptions.contains(document.activeElement);
+      quizPrompt.textContent = prompt;
+      quizOptions.replaceChildren(...shuffle(answers).map((answer) => {
+        const button = document.createElement("button");
+        button.className = "quiz-option";
+        button.type = "button";
+        button.textContent = answer;
+        return button;
+      }));
+      quizFeedback.textContent = "";
+      showingFeedback = false;
+      if (focusQuestion) quizPrompt.focus({ preventScroll: true });
+    }
+
+    quizOptions.addEventListener("click", (event) => {
+      const button = event.target.closest(".quiz-option");
+      if (!button || showingFeedback) return;
+
+      showingFeedback = true;
+      const correctAnswer = currentQuestion[1];
+      const isCorrect = button.textContent === correctAnswer;
+      for (const option of quizOptions.children) {
+        option.setAttribute("aria-disabled", "true");
+        if (option.textContent === correctAnswer) option.classList.add("is-correct");
+      }
+      if (!isCorrect) button.classList.add("is-wrong");
+      quizFeedback.textContent = isCorrect
+        ? "Acertou! 🌟"
+        : `Boa tentativa! Resposta certa: ${correctAnswer}.`;
+
+      window.setTimeout(showNextQuestion, isCorrect ? 1800 : 3000);
     });
+
+    const topButton = document.querySelector(".back-to-top");
+    const pageTop = document.querySelector("#topo");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        topButton.hidden = entry.isIntersecting;
+      });
+      observer.observe(pageTop);
+    } else {
+      topButton.hidden = false;
+    }
+
+    showNextQuestion();
 
     renderCards();
   </script>
