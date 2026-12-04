@@ -293,6 +293,19 @@
       color: #423515;
     }
 
+    .balloon-button {
+      min-height: 44px;
+      border-color: #d89cb8;
+      background: #ffe3ef;
+      color: #652544;
+    }
+
+    .balloon-button:disabled,
+    .balloon-button[aria-disabled="true"] {
+      opacity: .7;
+      cursor: wait;
+    }
+
     .forest-scene {
       position: relative;
       order: 1;
@@ -330,6 +343,119 @@
       background: #fff9eb;
       color: #244b34;
       font-weight: 800;
+    }
+
+    .balloon-burst {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      perspective: 520px;
+      perspective-origin: 50% 42%;
+      pointer-events: none;
+    }
+
+    .balloon-burst::before,
+    .balloon-burst::after {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      width: 150px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      content: "";
+    }
+
+    .balloon-burst::before {
+      background: radial-gradient(circle, #fff9df 8%, #ffcd7970 34%, transparent 70%);
+      animation: balloon-pop-glow .42s ease-out both;
+    }
+
+    .balloon-burst::after {
+      border: 3px solid #ffefb9;
+      animation: balloon-pop-ring .58s ease-out both;
+    }
+
+    .balloon-fragment {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      width: clamp(21px, 5vmin, 50px);
+      aspect-ratio: 1;
+      clip-path: polygon(5% 5%, 61% 13%, 90% 34%, 75% 59%, 98% 90%, 34% 79%, 16% 100%, 24% 49%);
+      background: linear-gradient(140deg, #ffffffb3, transparent 37%, #65144140), var(--fragment-color);
+      animation: balloon-fragment-flight var(--flight-time) cubic-bezier(.16, .64, .38, 1) both;
+    }
+
+    .balloon-fragment:nth-child(3n) {
+      aspect-ratio: 1.6;
+      clip-path: polygon(0 27%, 40% 3%, 96% 13%, 73% 43%, 100% 88%, 46% 65%, 26% 100%);
+    }
+
+    @keyframes balloon-pop-glow {
+      from { opacity: .82; transform: translate(-50%, -50%) scale(.25); }
+      to { opacity: 0; transform: translate(-50%, -50%) scale(3.5); }
+    }
+
+    @keyframes balloon-pop-ring {
+      from { opacity: .85; transform: translate(-50%, -50%) scale(.22); }
+      to { opacity: 0; transform: translate(-50%, -50%) scale(4); }
+    }
+
+    @keyframes balloon-fragment-flight {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(var(--fragment-heading)) scale(.2);
+      }
+      12% { opacity: 1; }
+      62% { opacity: 1; }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%)
+          translate3d(var(--fragment-x), var(--fragment-y), var(--fragment-depth))
+          rotate(var(--fragment-spin)) rotateX(55deg);
+      }
+    }
+
+    .balloon-celebration {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .balloon-card {
+      max-width: 520px;
+      padding: clamp(18px, 4vw, 32px);
+      border: 3px solid #f2c864;
+      border-radius: 26px;
+      background: #fff9eb;
+      box-shadow: 0 10px 28px rgb(33 60 35 / 24%);
+      animation: balloon-celebration-in .55s ease-out both;
+    }
+
+    .balloon-card p {
+      margin: 0 0 16px;
+      color: #244b34;
+      font-family: Fredoka, sans-serif;
+      font-size: clamp(1.35rem, 4vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+
+    .balloon-confetti {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 2rem;
+      animation: balloon-celebration-in .7s ease-out both;
+    }
+
+    @keyframes balloon-celebration-in {
+      from { opacity: 0; transform: scale(.65) rotate(-7deg); }
+      65% { opacity: 1; transform: scale(1.08) rotate(2deg); }
+      to { opacity: 1; transform: scale(1) rotate(0); }
     }
 
     .image-dialog {
@@ -777,6 +903,14 @@
               <button class="ar-button" slot="ar-button">Ver no meu espaço</button>
             </model-viewer>
             <p class="model-status" id="model-status" role="status" hidden><span></span></p>
+            <div class="balloon-burst" id="balloon-burst" aria-hidden="true" hidden></div>
+            <div class="balloon-celebration" id="balloon-celebration" hidden>
+              <div class="balloon-card">
+                <span class="balloon-confetti" aria-hidden="true">🎉</span>
+                <p id="balloon-message" role="status"></p>
+                <button class="filter-button" id="balloon-reset" type="button" aria-describedby="balloon-message">Voltar ao 3D</button>
+              </div>
+            </div>
           </div>
           <p class="dino-caption" id="viewer-caption" aria-live="polite">Tiranossauro rex</p>
           <p class="screen-reference" id="screen-reference" hidden>
@@ -785,6 +919,7 @@
           </p>
           <div class="hero-controls">
             <button class="filter-button" id="toggle-model" type="button" aria-controls="forest-scene" aria-expanded="false">Ver modelo 3D e RA</button>
+            <button class="filter-button balloon-button" id="inflate-balloon" type="button" aria-controls="balloon-celebration" hidden disabled><span aria-hidden="true">🎈</span> <span>Encha o balão</span></button>
             <a class="filter-button" href="#curiosidade">Ouvir curiosidade</a>
           </div>
         </div>
@@ -851,6 +986,7 @@
     <span aria-hidden="true">🦕↑</span>
   </a>
 
+  <script src="assets/efeitos/aplausos.js"></script>
   <script>
     const dinosaurs = [
       {
@@ -1057,6 +1193,12 @@
     const viewer = document.querySelector("#dino-viewer");
     const modelStatus = document.querySelector("#model-status");
     const modelStatusText = modelStatus.querySelector("span");
+    const balloonButton = document.querySelector("#inflate-balloon");
+    const balloonLabel = balloonButton.lastElementChild;
+    const balloonBurst = document.querySelector("#balloon-burst");
+    const balloonCelebration = document.querySelector("#balloon-celebration");
+    const balloonMessage = document.querySelector("#balloon-message");
+    const balloonReset = document.querySelector("#balloon-reset");
     const heroImage = document.querySelector("#hero-image");
     const discoveryImage = document.querySelector("#discovery-image");
     const heroPreview = document.querySelector("#open-image");
@@ -1072,6 +1214,12 @@
     const soundStatus = document.querySelector("#sound-status");
     let activeDinosaur = dinosaurs[0];
     let activeFilter = "todos";
+    let balloonAnimation;
+    let balloonRevealTimer;
+    let balloonAudioContext;
+    let balloonPopBuffer;
+    let balloonApplause;
+    const balloonSounds = new Set();
 
     function imagePath(dinosaur) {
       return `assets/dinossauros/${dinosaur.id}.jpg`;
@@ -1081,12 +1229,146 @@
       return `https://cdn.3dassets.dev/assets/${modelCdnIds[dinosaur.id]}/v1/model.glb`;
     }
 
+    function resetBalloon() {
+      balloonAnimation?.cancel();
+      balloonAnimation = undefined;
+      for (const source of balloonSounds) source.stop();
+      balloonSounds.clear();
+      window.clearTimeout(balloonRevealTimer);
+      viewer.inert = false;
+      balloonBurst.hidden = true;
+      balloonCelebration.hidden = true;
+      balloonMessage.textContent = "";
+      balloonLabel.textContent = "Encha o balão";
+      balloonButton.removeAttribute("aria-disabled");
+    }
+
+    function createBalloonPop(context) {
+      const sampleRate = 24000;
+      const duration = .15;
+      const buffer = context.createBuffer(1, sampleRate * duration, sampleRate);
+      const samples = buffer.getChannelData(0);
+      let lowNoise = 0;
+      for (let i = 0; i < samples.length; i++) {
+        const time = i / sampleRate;
+        const noise = Math.random() * 2 - 1;
+        lowNoise += (noise - lowNoise) * .22;
+        const attack = 1 - Math.exp(-time * 1800);
+        const snap = (noise - lowNoise * .72) * Math.exp(-time * 5 / duration);
+        const thump = Math.sin(2 * Math.PI * 155 * time) * Math.exp(-time * 92);
+        samples[i] = (snap + thump * .45) * attack * .49;
+      }
+      return buffer;
+    }
+
+    function prepareBalloonAudio() {
+      if (!window.AudioContext) return Promise.resolve(false);
+      try {
+        balloonAudioContext ??= new AudioContext();
+        if (!balloonApplause && typeof balloonApplauseBase64 !== "undefined") {
+          const encoded = Uint8Array.from(atob(balloonApplauseBase64), (byte) => byte.charCodeAt(0));
+          balloonApplause = balloonAudioContext.decodeAudioData(encoded.buffer).catch(() => null);
+        }
+        return balloonAudioContext.resume().then(() => true, () => false);
+      } catch {
+        return Promise.resolve(false);
+      }
+    }
+
+    function playBalloonSound(buffer, startTime) {
+      const source = balloonAudioContext.createBufferSource();
+      source.buffer = buffer;
+      source.connect(balloonAudioContext.destination);
+      balloonSounds.add(source);
+      source.addEventListener("ended", () => {
+        balloonSounds.delete(source);
+        source.disconnect();
+      }, { once: true });
+      source.start(startTime);
+    }
+
+    function playBalloonBurst() {
+      const colors = ["#ff598d", "#ffca52", "#5dca91", "#59bee6", "#af82ec", "#ff8759"];
+      const fragments = Array.from({ length: 24 }, (_, index) => {
+        const fragment = document.createElement("span");
+        const angle = index * Math.PI / 12;
+        const distance = 14 + (index % 5) * 3;
+        fragment.className = "balloon-fragment";
+        fragment.style.setProperty("--fragment-color", colors[index % colors.length]);
+        fragment.style.setProperty("--fragment-x", `${Math.cos(angle) * distance}vmin`);
+        fragment.style.setProperty("--fragment-y", `${Math.sin(angle) * distance * .8}vmin`);
+        fragment.style.setProperty("--fragment-heading", `${index * 15}deg`);
+        fragment.style.setProperty("--fragment-spin", `${index % 2 ? -140 - index * 11 : 110 + index * 10}deg`);
+        fragment.style.setProperty("--fragment-depth", `${index % 3 === 0 ? 360 : 110 + (index % 7) * 26}px`);
+        fragment.style.setProperty("--flight-time", `${520 + (index % 6) * 52}ms`);
+        return fragment;
+      });
+      balloonBurst.replaceChildren(...fragments);
+      balloonBurst.hidden = false;
+    }
+
+    balloonButton.addEventListener("click", () => {
+      if (balloonButton.disabled || balloonButton.getAttribute("aria-disabled") === "true") return;
+
+      resetBalloon();
+      const audioReady = prepareBalloonAudio();
+      viewer.inert = true;
+      balloonButton.setAttribute("aria-disabled", "true");
+      balloonLabel.textContent = "Inflando…";
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const frames = reducedMotion ? [{ opacity: 1 }, { opacity: 0 }] : [
+        { transform: "translateY(0) rotate(0) scale(1)", opacity: 1, offset: 0 },
+        { transform: "translateY(-3%) rotate(-3deg) scale(1.15, 1.20)", opacity: 1, offset: .44 },
+        { transform: "translateY(-6%) rotate(3deg) scale(1.29, 1.35)", opacity: 1, offset: .72 },
+        { transform: "translateY(-8%) rotate(-2deg) scale(1.37, 1.31)", opacity: 1, offset: .92 },
+        { transform: "translateY(-8%) rotate(0) scale(1.46, 1.42)", opacity: 1, offset: .98 },
+        { transform: "translateY(-8%) rotate(0) scale(1.46, 1.42)", opacity: 0, offset: 1 }
+      ];
+      const animation = viewer.animate(frames, { duration: reducedMotion ? 1 : 1950, fill: "forwards" });
+      balloonAnimation = animation;
+      animation.finished.then(() => {
+        if (balloonAnimation !== animation) return;
+        audioReady.then(async (ready) => {
+          if (!ready || balloonAnimation !== animation) return;
+          balloonPopBuffer ??= createBalloonPop(balloonAudioContext);
+          const popTime = balloonAudioContext.currentTime;
+          playBalloonSound(balloonPopBuffer, popTime);
+          const applause = await balloonApplause;
+          if (applause && balloonAnimation === animation) playBalloonSound(applause, popTime + .18);
+        });
+        const revealMessage = () => {
+          balloonCelebration.hidden = false;
+          balloonMessage.textContent = `Parabéns! Você aprendeu mais sobre o ${activeDinosaur.name}!`;
+          balloonLabel.textContent = "Encher de novo";
+          balloonButton.removeAttribute("aria-disabled");
+          if (document.activeElement === balloonButton) balloonReset.focus({ preventScroll: true });
+        };
+        if (reducedMotion) {
+          revealMessage();
+        } else {
+          playBalloonBurst();
+          balloonRevealTimer = window.setTimeout(revealMessage, 350);
+        }
+      }, () => {
+        // Closing the viewer or switching dinosaurs cancels the animation.
+      });
+    });
+
+    balloonReset.addEventListener("click", () => {
+      resetBalloon();
+      balloonButton.focus({ preventScroll: true });
+    });
+
     function showModel(visible) {
+      resetBalloon();
       hero.classList.toggle("hero--model", visible);
       hero.setAttribute("aria-labelledby", visible ? "viewer-caption" : "hero-title");
       forestScene.hidden = !visible;
       heroPreview.hidden = visible;
       screenReference.hidden = !visible;
+      balloonButton.hidden = !visible;
+      balloonButton.disabled = true;
       modelButton.setAttribute("aria-expanded", String(visible));
       modelButton.textContent = visible ? "Voltar à imagem" : "Ver modelo 3D e RA";
       modelStatus.hidden = true;
@@ -1094,13 +1376,17 @@
         const [title, url] = screenWorkByDinosaur[activeDinosaur.id];
         screenReferenceLink.textContent = title;
         screenReferenceLink.href = url;
-        viewer.src = location.protocol === "file:" ? cdnModel(activeDinosaur) : activeDinosaur.model;
+        const source = location.protocol === "file:" ? cdnModel(activeDinosaur) : activeDinosaur.model;
+        if (viewer.src === source && viewer.loaded) balloonButton.disabled = false;
+        viewer.src = source;
         viewer.alt = `Modelo 3D do ${activeDinosaur.name}`;
       }
     }
 
     viewer.addEventListener("error", () => {
       if (forestScene.hidden) return;
+      resetBalloon();
+      balloonButton.disabled = true;
       const fallback = cdnModel(activeDinosaur);
       if (viewer.src !== fallback) {
         viewer.src = fallback;
@@ -1110,7 +1396,10 @@
       modelStatus.hidden = false;
     });
 
-    viewer.addEventListener("load", () => { modelStatus.hidden = true; });
+    viewer.addEventListener("load", () => {
+      modelStatus.hidden = true;
+      balloonButton.disabled = forestScene.hidden;
+    });
 
     function renderCards() {
       const visibleDinosaurs = dinosaurs.filter((dinosaur) =>
