@@ -270,6 +270,22 @@
       font-size: clamp(1.35rem, 3vw, 2rem);
     }
 
+    .screen-reference {
+      margin: 0;
+      padding-inline: 18px;
+      color: #31523c;
+      font-size: .88rem;
+      line-height: 1.45;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .screen-reference a {
+      color: #244b34;
+      font-weight: 800;
+      text-underline-offset: .16em;
+    }
+
     .hero--model #toggle-model {
       min-height: 44px;
       border-color: #eacd77;
@@ -295,6 +311,25 @@
       background: transparent;
       --poster-color: transparent;
       --progress-bar-color: #3a805f;
+    }
+
+    .model-status {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      padding: 24px;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .model-status span {
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #fff9eb;
+      color: #244b34;
+      font-weight: 800;
     }
 
     .image-dialog {
@@ -737,12 +772,17 @@
           </button>
           <div class="forest-scene" id="forest-scene" hidden>
             <model-viewer id="dino-viewer" camera-controls disable-pan touch-action="pan-y"
-              camera-target="auto auto auto" shadow-intensity="0.85" shadow-softness="0.85"
+              camera-target="auto auto auto" camera-orbit="55deg 75deg auto" shadow-intensity="0.85" shadow-softness="0.85"
               ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor">
               <button class="ar-button" slot="ar-button">Ver no meu espaço</button>
             </model-viewer>
+            <p class="model-status" id="model-status" role="status" hidden><span></span></p>
           </div>
           <p class="dino-caption" id="viewer-caption" aria-live="polite">Tiranossauro rex</p>
+          <p class="screen-reference" id="screen-reference" hidden>
+            <span aria-hidden="true">🎬</span> Esta espécie aparece em
+            <a target="_blank" rel="noopener noreferrer"></a>
+          </p>
           <div class="hero-controls">
             <button class="filter-button" id="toggle-model" type="button" aria-controls="forest-scene" aria-expanded="false">Ver modelo 3D e RA</button>
             <a class="filter-button" href="#curiosidade">Ouvir curiosidade</a>
@@ -798,8 +838,7 @@
 
     <aside class="source-note" aria-label="Fontes e créditos">
       <p><strong>Fontes:</strong> informações resumidas e adaptadas para crianças a partir do <a href="https://www.nhm.ac.uk/discover/dino-directory.html" target="_blank" rel="noopener noreferrer">Dino Directory do Museu de História Natural de Londres</a>. Consulte o diretório para explorar mais de 300 espécies.</p>
-      <p><strong>Modelos 3D:</strong> <a href="https://poly.pizza/m/UYtneO5FpF" target="_blank" rel="noopener noreferrer">Tiranossauro rex</a>, <a href="https://poly.pizza/m/IGvrUqGrRM" target="_blank" rel="noopener noreferrer">Tricerátops</a>, <a href="https://poly.pizza/m/cnlGH2UcDd" target="_blank" rel="noopener noreferrer">Velociraptor</a>, <a href="https://poly.pizza/m/eFcNbOlpvl" target="_blank" rel="noopener noreferrer">Estegossauro</a>, <a href="https://poly.pizza/m/fvo0x8Zk3z" target="_blank" rel="noopener noreferrer">Apatossauro</a> e <a href="https://poly.pizza/m/KeeQrrouRK" target="_blank" rel="noopener noreferrer">Parassaurolofo</a>, por Quaternius via Poly Pizza, em domínio público CC0. <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">Detalhes da licença CC0</a>. Os modelos são estilizados. Tamanhos e aparências na tela podem variar.</p>
-      <p><strong>Modelos 3D adicionais:</strong> Braquiossauro, Diplodoco, Anquilossauro, Espinossauro, Alossauro e Carnotauro, do pacote <a href="https://3dassets.dev/packs/dinosaurs-and-prehistoric-life" target="_blank" rel="noopener noreferrer">Dinosaurs and Prehistoric Life</a> da 3DAssets.dev, sob licença CC0.</p>
+      <p><strong>Modelos 3D:</strong> os 12 dinossauros pertencem ao pacote <a href="https://3dassets.dev/packs/dinosaurs-and-prehistoric-life" target="_blank" rel="noopener noreferrer">Dinosaurs and Prehistoric Life</a> da 3DAssets.dev, sob licença <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>.</p>
       <p>As imagens são reconstituições artísticas. O modo de realidade aumentada depende do aparelho e de uma conexão segura (HTTPS). Os conteúdos são educativos e pensados para explorar com um adulto.</p>
     </aside>
 
@@ -817,7 +856,7 @@
       {
         id: "trex",
         name: "Tiranossauro rex",
-        model: "https://static.poly.pizza/34eed102-48f0-43dd-bc6f-ef7a6dfddfbb.glb",
+        model: "assets/modelos/trex.glb",
         art: "art-peach",
         filter: "carne",
         diet: "Comia carne",
@@ -830,7 +869,7 @@
       {
         id: "triceratops",
         name: "Tricerátops",
-        model: "https://static.poly.pizza/6aa1f3ff-b9b3-4bb5-9d85-b2ffa514f0cc.glb",
+        model: "assets/modelos/triceratops.glb",
         art: "art-green",
         filter: "plantas",
         diet: "Comia plantas",
@@ -843,7 +882,7 @@
       {
         id: "velociraptor",
         name: "Velociraptor",
-        model: "https://static.poly.pizza/c1f0c4cb-c84f-415c-8323-d8cb871a2126.glb",
+        model: "assets/modelos/velociraptor.glb",
         art: "art-blue",
         filter: "carne",
         diet: "Comia carne",
@@ -856,7 +895,7 @@
       {
         id: "stegosaurus",
         name: "Estegossauro",
-        model: "https://static.poly.pizza/6f8f4ac6-f9e8-488d-97a8-220b9b2fd02a.glb",
+        model: "assets/modelos/stegosaurus.glb",
         art: "art-yellow",
         filter: "plantas",
         diet: "Comia plantas",
@@ -869,7 +908,7 @@
       {
         id: "apatosaurus",
         name: "Apatossauro",
-        model: "https://static.poly.pizza/7b873860-f23f-4266-b341-5c5e6770cfa0.glb",
+        model: "assets/modelos/apatosaurus.glb",
         art: "art-lilac",
         filter: "plantas",
         diet: "Comia plantas",
@@ -882,7 +921,7 @@
       {
         id: "parasaurolophus",
         name: "Parassaurolofo",
-        model: "https://static.poly.pizza/47b9d0bd-cddb-49be-b072-12201def24a9.glb",
+        model: "assets/modelos/parasaurolophus.glb",
         art: "art-pink",
         filter: "plantas",
         diet: "Comia plantas",
@@ -972,16 +1011,60 @@
       }
     ];
 
+    const screenWorks = {
+      toyStory: ["Toy Story (1995)", "https://characters.disney.com/toy-story/rex"],
+      landBeforeTime: ["Em Busca do Vale Encantado (1988)", "https://amblin.com/movie/the-land-before-time/"],
+      goodDinosaur: ["O Bom Dinossauro (2015)", "https://www.pixar.com/the-good-dinosaur"],
+      dinosaur: ["Dinossauro (2000)", "https://movies.disney.com/dinosaur"],
+      diplo: ["Diplodocus (2024)", "https://www.annecyfestival.com/en/diplodocus"],
+      campCretaceous: ["Jurassic World: Acampamento Jurássico", "https://www.netflix.com/br/title/81009646"],
+      chaosTheory: ["Jurassic World: Teoria do Caos", "https://www.netflix.com/br/title/81557031"]
+    };
+
+    const screenWorkByDinosaur = {
+      trex: screenWorks.toyStory,
+      triceratops: screenWorks.landBeforeTime,
+      velociraptor: screenWorks.goodDinosaur,
+      stegosaurus: screenWorks.landBeforeTime,
+      apatosaurus: screenWorks.goodDinosaur,
+      parasaurolophus: screenWorks.campCretaceous,
+      brachiosaurus: screenWorks.dinosaur,
+      diplodocus: screenWorks.diplo,
+      ankylosaurus: screenWorks.campCretaceous,
+      spinosaurus: screenWorks.campCretaceous,
+      allosaurus: screenWorks.chaosTheory,
+      carnotaurus: screenWorks.dinosaur
+    };
+
+    const modelCdnIds = {
+      trex: 4885,
+      triceratops: 4900,
+      velociraptor: 4890,
+      stegosaurus: 4901,
+      apatosaurus: 4898,
+      parasaurolophus: 4903,
+      brachiosaurus: 4896,
+      diplodocus: 4897,
+      ankylosaurus: 4902,
+      spinosaurus: 4887,
+      allosaurus: 4886,
+      carnotaurus: 4888
+    };
+
     const grid = document.querySelector("#dino-grid");
     const hero = document.querySelector(".hero");
     const forestScene = document.querySelector("#forest-scene");
     const viewer = document.querySelector("#dino-viewer");
+    const modelStatus = document.querySelector("#model-status");
+    const modelStatusText = modelStatus.querySelector("span");
     const heroImage = document.querySelector("#hero-image");
     const discoveryImage = document.querySelector("#discovery-image");
     const heroPreview = document.querySelector("#open-image");
     const imageDialog = document.querySelector("#image-dialog");
     const largeImage = document.querySelector("#large-image");
     const modelButton = document.querySelector("#toggle-model");
+    const screenReference = document.querySelector("#screen-reference");
+    const screenReferenceLink = screenReference.querySelector("a");
     const speakButton = document.querySelector("#speak-button");
     const caption = document.querySelector("#viewer-caption");
     const factText = document.querySelector("#featured-fact");
@@ -994,18 +1077,40 @@
       return `assets/dinossauros/${dinosaur.id}.jpg`;
     }
 
+    function cdnModel(dinosaur) {
+      return `https://cdn.3dassets.dev/assets/${modelCdnIds[dinosaur.id]}/v1/model.glb`;
+    }
+
     function showModel(visible) {
       hero.classList.toggle("hero--model", visible);
       hero.setAttribute("aria-labelledby", visible ? "viewer-caption" : "hero-title");
       forestScene.hidden = !visible;
       heroPreview.hidden = visible;
+      screenReference.hidden = !visible;
       modelButton.setAttribute("aria-expanded", String(visible));
       modelButton.textContent = visible ? "Voltar à imagem" : "Ver modelo 3D e RA";
+      modelStatus.hidden = true;
       if (visible) {
-        viewer.src = activeDinosaur.model;
+        const [title, url] = screenWorkByDinosaur[activeDinosaur.id];
+        screenReferenceLink.textContent = title;
+        screenReferenceLink.href = url;
+        viewer.src = location.protocol === "file:" ? cdnModel(activeDinosaur) : activeDinosaur.model;
         viewer.alt = `Modelo 3D do ${activeDinosaur.name}`;
       }
     }
+
+    viewer.addEventListener("error", () => {
+      if (forestScene.hidden) return;
+      const fallback = cdnModel(activeDinosaur);
+      if (viewer.src !== fallback) {
+        viewer.src = fallback;
+        return;
+      }
+      modelStatusText.textContent = "O modelo 3D não carregou. Confira a conexão e abra o modelo de novo.";
+      modelStatus.hidden = false;
+    });
+
+    viewer.addEventListener("load", () => { modelStatus.hidden = true; });
 
     function renderCards() {
       const visibleDinosaurs = dinosaurs.filter((dinosaur) =>
